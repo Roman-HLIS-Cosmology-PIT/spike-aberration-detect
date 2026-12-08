@@ -52,9 +52,7 @@ def test_find_spikes():
 
     j129_obj = PolychromaticPSF(9, 0, 0, j129)
 
-    j129_obj.compute_poly_psf(
-        optical_psf_only=True, use_postage_stamp_size=ps_size, ovsamp=ovsamp, use_filter="J129"
-    )
+    j129_obj.compute_poly_psf(pupil_stamp_size=ps_size, ovsamp=ovsamp, use_filter="J129", reflect=False)
     psf_ideal = np.arcsinh(
         poisson_resample_image(
             downsample_2d_image(np.abs(j129_obj.chromatic_psf), pixel_size), flux_factor, seed
